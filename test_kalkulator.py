@@ -19,3 +19,13 @@ class TesKalkulator(unittest.TestCase):
                 main()
 
         self.assertIn("Hasil: 3.5", keluaran.getvalue().splitlines())
+
+    def test_input_tidak_valid_lalu_tambah(self):
+        masukan = ["1", "abc", "1", "2", "3", "0"]
+        with patch("builtins.input", side_effect=masukan):
+            with patch("sys.stdout", new_callable=StringIO) as keluaran:
+                main()
+
+        baris = keluaran.getvalue().splitlines()
+        self.assertIn("Masukkan angka yang valid.", baris)
+        self.assertIn("Hasil: 5", baris)
