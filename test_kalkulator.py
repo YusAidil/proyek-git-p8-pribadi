@@ -27,5 +27,9 @@ class TesKalkulator(unittest.TestCase):
                 main()
 
         baris = keluaran.getvalue().splitlines()
-        self.assertIn("Masukkan angka yang valid.", baris)
-        self.assertIn("Hasil: 5", baris)
+        pesan = "Masukkan angka yang valid."
+        hasil = "Hasil: 5"
+
+        self.assertIn(pesan, baris)
+        self.assertIn(hasil, baris)
+        self.assertLess(baris.index(pesan), baris.index(hasil))
