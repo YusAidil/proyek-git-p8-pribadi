@@ -23,6 +23,8 @@ Pilih nomor menu, lalu tekan Enter. Untuk operasi hitung, masukkan dua angka saa
 
 Riwayat hanya mencatat operasi yang berhasil, sesuai urutan. Input bukan angka dan percobaan membagi dengan nol tidak dicatat. Riwayat tidak disimpan setelah program ditutup.
 
+Contoh: pilih `1` (Tambah), lalu masukkan `2` dan `3`. Setelah menu tampil kembali, pilih `5` (Riwayat). Riwayat akan menampilkan `2 + 3 = 5`.
+
 ## Cara menjalankan tes
 
 Dari folder proyek yang sama, jalankan:
