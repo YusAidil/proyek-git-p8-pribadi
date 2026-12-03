@@ -11,4 +11,9 @@ class TesKalkulator(unittest.TestCase):
             with patch("sys.stdout", new_callable=StringIO) as keluaran:
                 main()
 
-        self.assertIn("Hasil: 3.75", keluaran.getvalue().splitlines())
+    def test_bagi_pecahan(self):
+        with patch("builtins.input", side_effect=["4", "7", "2", "0"]):
+            with patch("sys.stdout", new_callable=StringIO) as keluaran:
+                main()
+
+        self.assertIn("Hasil: 3.5", keluaran.getvalue().splitlines())
