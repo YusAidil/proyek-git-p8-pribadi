@@ -12,21 +12,30 @@ def main():
             print("Sampai jumpa!")
             return
 
-        if pilihan in ("1", "2"):
-            try:
-                pertama = float(input("Angka pertama: "))
-                kedua = float(input("Angka kedua: "))
-            except ValueError:
-                print("Masukkan angka yang valid.")
-                continue
-
-            hasil = pertama + kedua if pilihan == "1" else pertama - kedua
-            print(f"Hasil: {hasil:g}")
-
-        elif pilihan in operasi:
-            print(f"Kamu memilih {operasi[pilihan]}.")
-        else:
+        if pilihan not in operasi:
             print("Pilihan tidak valid. Masukkan angka 0 sampai 4.")
+            continue
+
+        try:
+            pertama = float(input("Angka pertama: "))
+            kedua = float(input("Angka kedua: "))
+        except ValueError:
+            print("Masukkan angka yang valid.")
+            continue
+
+        if pilihan == "1":
+            hasil = pertama + kedua
+        elif pilihan == "2":
+            hasil = pertama - kedua
+        elif pilihan == "3":
+            hasil = pertama * kedua
+        else:
+            if kedua == 0:
+                print("Tidak bisa membagi dengan nol.")
+                continue
+            hasil = pertama / kedua
+
+        print(f"Hasil: {hasil:g}")
 
 if __name__ == "__main__":
     main()
