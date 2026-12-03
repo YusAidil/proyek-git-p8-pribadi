@@ -33,3 +33,20 @@ class TesKalkulator(unittest.TestCase):
         self.assertIn(pesan, baris)
         self.assertIn(hasil, baris)
         self.assertLess(baris.index(pesan), baris.index(hasil))
+
+    def test_riwayat_hanya_mencatat_operasi_berhasil(self):
+        masukan = [
+            "1", "2", "3",
+            "4", "7", "0",
+            "4", "7", "2",
+            "5",
+            "0",
+        ]
+        with patch("builtins.input", side_effect=masukan):
+            with patch("sys.stdout", new_callable=StringIO) as keluaran:
+                main()
+
+        # Menu kedua dari akhir adalah saat pengguna memilih 5 (Riwayat).
+        tampilan_riwayat = keluaran.getvalue().split("\nMenu Kalkulator\n")[-2]
+        catatan = tampilan_riwayat.partition("0. Keluar\n")[2].splitlines()
+        self.assertEqual(catatan, ["2 + 3 = 5", "7 / 2 = 3.5"])
