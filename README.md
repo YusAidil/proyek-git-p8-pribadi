@@ -34,3 +34,8 @@ python -m unittest -v test_kalkulator
 ```
 
 Jika semua tes lulus, hasilnya diakhiri dengan `OK`.
+
+## Penulis
+
+- Nama: Yus Aidil
+- NIM: 105841105724
